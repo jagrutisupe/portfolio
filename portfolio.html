@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jagruti Supe — Full Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Instrument+Sans:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+         :root {
+            --bg: #0d0d0d;
+            --surface: #161616;
+            --surface2: #1e1e1e;
+            --border: #272727;
+            --border2: #333;
+            --text: #f0ede8;
+            --muted: #7a7672;
+            --subtle: #4a4744;
+            --accent: #e8d5a3;
+            --accent2: #c4a96b;
+            --tag-bg: #1c1c1a;
+            --tag-text: #a09a92;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* NAV */
+        
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(13, 13, 13, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 clamp(1.5rem, 7vw, 6rem);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 56px;
+        }
+        
+        .nav-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            font-size: 13px;
+            color: var(--muted);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            transition: color 0.15s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--text);
+        }
+        /* LAYOUT */
+        
+        .container {
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 0 clamp(1.5rem, 6vw, 2rem);
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        section+section {
+            border-top: 1px solid var(--border);
+        }
+        /* HERO */
+        
+        #hero {
+            padding: 7rem 0 5.5rem;
+        }
+        
+        .hero-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: pulse 2.5s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+        
+        .hero-eyebrow-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        
+        .hero-name {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-name .dim {
+            color: var(--subtle);
+        }
+        
+        .hero-name .accent {
+            color: var(--accent);
+        }
+        
+        .hero-tagline {
+            font-size: 16px;
+            color: var(--muted);
+            max-width: 480px;
+            margin-bottom: 2.75rem;
+            line-height: 1.75;
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-family: 'Instrument Sans', sans-serif;
+            font-weight: 500;
+            padding: 9px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.15s;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: #0d0d0d;
+        }
+        
+        .btn-primary:hover {
+            background: #f0deb0;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border2);
+        }
+        
+        .btn-outline:hover {
+            border-color: var(--subtle);
+            color: var(--text);
+        }
+        /* SECTION HEADINGS */
+        
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--subtle);
+            margin-bottom: 2.25rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+            max-width: 60px;
+        }
+        /* ABOUT */
+        
+        .about-text {
+            font-size: 16px;
+            color: var(--muted);
+            line-height: 1.8;
+            max-width: 600px;
+        }
+        
+        .about-text p+p {
+            margin-top: 1rem;
+        }
+        
+        .about-text strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+        /* SKILLS */
+        
+        .skills-section {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .skill-category {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .skill-category-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .skill-category-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent2);
+        }
+        
+        .skill-category-line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        
+        .tag {
+            font-size: 13px;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 5px 12px;
+            border-radius: 5px;
+            border: 1px solid var(--border);
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            transition: border-color 0.15s, color 0.15s;
+        }
+        
+        .tag:hover {
+            border-color: var(--subtle);
+            color: var(--text);
+        }
+        
+        .tag.primary {
+            background: rgba(232, 213, 163, 0.06);
+            color: var(--accent);
+            border-color: rgba(232, 213, 163, 0.15);
+        }
+        /* PROJECTS */
+        
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        
+        .project-card {
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+        
+        .project-card:last-child {
+            border-bottom: none;
+        }
+        
+        .project-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .project-left {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+        
+        .project-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            color: var(--subtle);
+        }
+        
+        .project-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-shrink: 0;
+            padding-top: 4px;
+        }
+        
+        .project-link {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--muted);
+            text-decoration: none;
+            padding: 4px 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            transition: all 0.15s;
+            letter-spacing: 0.03em;
+        }
+        
+        .project-link:hover {
+            color: var(--accent);
+            border-color: rgba(232, 213, 163, 0.25);
+        }
+        
+        .project-desc {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+            max-width: 580px;
+        }
+        
+        .project-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        
+        .stack-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--subtle);
+            background: var(--surface);
+            padding: 3px 9px;
+            border-radius: 3px;
+            letter-spacing: 0.02em;
+            border: 1px solid var(--border);
+        }
+        /* CONTACT */
+        
+        .contact-intro {
+            font-size: 16px;
+            color: var(--muted);
+            max-width: 500px;
+            margin-bottom: 2.5rem;
+            line-height: 1.75;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .contact-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--subtle);
+        }
+        
+        .contact-value {
+            font-size: 14px;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        
+        .contact-value:hover {
+            color: var(--accent);
+        }
+        /* FOOTER */
+        
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem clamp(1.5rem, 7vw, 6rem);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--subtle);
+            letter-spacing: 0.04em;
+        }
+        /* ANIMATIONS */
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(16px);
+            animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        
+        .d1 {
+            animation-delay: 0.05s;
+        }
+        
+        .d2 {
+            animation-delay: 0.15s;
+        }
+        
+        .d3 {
+            animation-delay: 0.25s;
+        }
+        
+        .d4 {
+            animation-delay: 0.35s;
+        }
+        
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .nav-links {
+                display: none;
+            }
+            .hero-name {
+                font-size: 2.8rem;
+            }
+            footer {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+            .project-top {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a class="nav-logo" href="#">js_</a>
+        <ul class="nav-links">
+            <li><a href="#about">about</a></li>
+            <li><a href="#skills">skills</a></li>
+            <li><a href="#projects">projects</a></li>
+            <li><a href="#contact">contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <!-- HERO -->
+        <section id="hero">
+            <div class="hero-eyebrow fade-in d1">
+                <span class="hero-dot"></span>
+                <span class="hero-eyebrow-text">Full Stack Developer · Pune, India</span>
+            </div>
+            <h1 class="hero-name fade-in d2">
+                <span class="dim">Jagruti</span><br>
+                <span class="accent">Supe.</span>
+            </h1>
+            <p class="hero-tagline fade-in d3">I build full-stack web applications — clean APIs, real-time features, and polished React interfaces — with TypeScript end-to-end.</p>
+            <div class="hero-actions fade-in d4">
+                <a class="btn btn-primary" href="#projects">View work</a>
+                <a class="btn btn-outline" href="https://github.com/jagrutisupe" target="_blank" rel="noopener">GitHub ↗</a>
+                <a class="btn btn-outline" href="#contact">Contact</a>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about">
+            <p class="section-label">About</p>
+            <div class="about-text">
+                <p>I'm a full stack developer who enjoys building thoughtful, well-architected applications. My work spans the entire stack — designing <strong>REST APIs</strong>, modelling data with <strong>MongoDB</strong>, adding real-time features via
+                    <strong>Socket.io</strong>, and crafting responsive UIs in <strong>React</strong> with TypeScript.</p>
+                <p>I care about clean code: separation of concerns, typed codebases, role-based access, and deployment pipelines that just work. Every project I ship is production-ready — containerised, deployed, and accessible via a live URL.</p>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+            <p class="section-label">Skills</p>
+            <div class="skills-section">
+
+                <div class="skill-category">
+                    <div class="skill-category-header">
+                        <span class="skill-category-name">Frontend</span>
+                        <span class="skill-category-line"></span>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="tag primary">React</span>
+                        <span class="tag primary">TypeScript</span>
+                        <span class="tag">JavaScript (ES6+)</span>
+                        <span class="tag">Tailwind CSS</span>
+                        <span class="tag">Zustand</span>
+                        <span class="tag">TanStack Query</span>
+                        <span class="tag">React Hook Form</span>
+                        <span class="tag">Zod</span>
+                        <span class="tag">Recharts</span>
+                        <span class="tag">React Router DOM</span>
+                        <span class="tag">Vite</span>
+                        <span class="tag">Axios</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-category-header">
+                        <span class="skill-category-name">Backend</span>
+                        <span class="skill-category-line"></span>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="tag primary">Node.js</span>
+                        <span class="tag primary">Express.js</span>
+                        <span class="tag">REST APIs</span>
+                        <span class="tag">Socket.io</span>
+                        <span class="tag">JWT Auth</span>
+                        <span class="tag">bcrypt</span>
+                        <span class="tag">Middleware Design</span>
+                        <span class="tag">Role-Based Access Control</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-category-header">
+                        <span class="skill-category-name">Database</span>
+                        <span class="skill-category-line"></span>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="tag primary">MongoDB</span>
+                        <span class="tag">Mongoose ODM</span>
+                        <span class="tag">Schema Design</span>
+                        <span class="tag">Data Modelling</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-category-header">
+                        <span class="skill-category-name">DevOps & Deployment</span>
+                        <span class="skill-category-line"></span>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="tag primary">Docker</span>
+                        <span class="tag">Docker Compose</span>
+                        <span class="tag">Vercel</span>
+                        <span class="tag">Render</span>
+                        <span class="tag">Git & GitHub</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects">
+            <p class="section-label">Projects</p>
+            <div class="projects-list">
+
+                <div class="project-card">
+                    <div class="project-top">
+                        <div class="project-left">
+                            <span class="project-number">01</span>
+                            <span class="project-name">GigFlow</span>
+                        </div>
+                        <div class="project-links">
+                            <a class="project-link" href="https://gigflow-phi-peach.vercel.app" target="_blank" rel="noopener">live ↗</a>
+                            <a class="project-link" href="https://github.com/jagrutisupe/gigflow" target="_blank" rel="noopener">github ↗</a>
+                        </div>
+                    </div>
+                    <p class="project-desc">A full-stack lead management dashboard built with the MERN stack. Features JWT authentication, role-based access control (Admin / Sales), real-time filtering and pagination, CSV export, and a clean TypeScript codebase across both client
+                        and server. Containerised with Docker and deployed to Vercel + Render.</p>
+                    <div class="project-stack">
+                        <span class="stack-tag">React 19</span>
+                        <span class="stack-tag">TypeScript</span>
+                        <span class="stack-tag">Node.js</span>
+                        <span class="stack-tag">Express</span>
+                        <span class="stack-tag">MongoDB</span>
+                        <span class="stack-tag">Tailwind CSS</span>
+                        <span class="stack-tag">Zustand</span>
+                        <span class="stack-tag">TanStack Query</span>
+                        <span class="stack-tag">JWT</span>
+                        <span class="stack-tag">Docker</span>
+                        <span class="stack-tag">Vercel</span>
+                        <span class="stack-tag">Render</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-top">
+                        <div class="project-left">
+                            <span class="project-number">02</span>
+                            <span class="project-name">FocusPal</span>
+                        </div>
+                        <div class="project-links">
+                            <a class="project-link" href="https://focuspal-red.vercel.app/login" target="_blank" rel="noopener">live ↗</a>
+                            <a class="project-link" href="https://github.com/jagrutisupe/focuspal" target="_blank" rel="noopener">github ↗</a>
+                        </div>
+                    </div>
+                    <p class="project-desc">A real-time collaborative study productivity app. Includes a Pomodoro timer with live sync via Socket.io, shared study rooms, group management, notes, todos, a progress tracker with Recharts visualisations, focus mode, and a music
+                        player. Light/dark theme support throughout.</p>
+                    <div class="project-stack">
+                        <span class="stack-tag">React 19</span>
+                        <span class="stack-tag">JavaScript</span>
+                        <span class="stack-tag">Node.js</span>
+                        <span class="stack-tag">Express</span>
+                        <span class="stack-tag">MongoDB</span>
+                        <span class="stack-tag">Socket.io</span>
+                        <span class="stack-tag">Recharts</span>
+                        <span class="stack-tag">Tailwind CSS</span>
+                        <span class="stack-tag">JWT</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <p class="section-label">Contact</p>
+            <p class="contact-intro">Open to full-time roles, freelance projects, and collaborations. Feel free to reach out — I usually respond within a day.</p>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <span class="contact-label">Email</span>
+                    <a class="contact-value" href="mailto:jagrutisupe@email.com">jagrutisupe@email.com</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">GitHub</span>
+                    <a class="contact-value" href="https://github.com/jagrutisupe" target="_blank" rel="noopener">github.com/jagrutisupe</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">LinkedIn</span>
+                    <a class="contact-value" href="https://www.linkedin.com/in/jagruti-supe/" target="_blank" rel="noopener">linkedin.com/in/jagrutisupe</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">Location</span>
+                    <span class="contact-value">Pune, Maharashtra, India</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <span class="footer-text">Jagruti Supe · 2026</span>
+    </footer>
+
+</body>
+
+</html>
